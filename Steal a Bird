@@ -78,3 +78,70 @@ deleteWallDirectly(secondChild)
 
 
 end)
+
+Section:CreateButton("Boost Speed", function()
+
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local normalSpeed = 16
+local boostSpeed = 70 -- change here
+
+local function applySpeedBoost()
+    if humanoid then
+        humanoid.WalkSpeed = boostSpeed
+        print("Speed boost aplicado!")
+    end
+end
+
+humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+    if humanoid.WalkSpeed ~= boostSpeed then
+        wait(0.1)
+        applySpeedBoost()
+    end
+end)
+
+player.CharacterAdded:Connect(function(char)
+    character = char
+    humanoid = character:WaitForChild("Humanoid")
+    wait(0.5)
+    applySpeedBoost()
+    humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+        if humanoid.WalkSpeed ~= boostSpeed then
+            wait(0.1)
+            applySpeedBoost()
+        end
+    end)
+end)
+
+applySpeedBoost()
+
+game:GetService("Players").LocalPlayer.Idled:Connect(function()
+    game:GetService("VirtualUser"):Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+    wait(1)
+    game:GetService("VirtualUser"):Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+end)
+
+print("Boost speed com bypass e anti-kick ativado.")
+
+end)
+
+local Section = Window:NewSection("Links")
+ 
+Section:CreateButton("Discord Group", function()
+print("HI")
+ 
+setclipboard("https://discord.gg/8A6k73JqCM")
+toclipboard("https://discord.gg/8A6k73JqCM")
+ 
+end)
+ 
+Section:CreateButton("Youtube", function()
+print("HI")
+ 
+setclipboard("https://www.youtube.com/@TGMANKASKE")
+toclipboard("https://www.youtube.com/@TGMANKASKE")
+ 
+end)
