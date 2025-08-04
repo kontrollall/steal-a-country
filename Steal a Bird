@@ -1,0 +1,66 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+local Window = Library:NewWindow("Script")
+local Section = Window:NewSection("Credits: TGMANKASKE")
+
+local copiedPosition = nil
+
+Section:CreateButton("Copy Position", function()
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    if character and character:FindFirstChild("HumanoidRootPart") then
+        copiedPosition = character.HumanoidRootPart.Position
+        -- Opcional: copiar para a área de transferência (clipboard) se for possível
+        print("Posição copiada:", copiedPosition)
+        -- Para Roblox, copiar para clipboard pode não ser permitido, então printar já ajuda.
+    else
+        warn("Personagem ou HumanoidRootPart não encontrado!")
+    end
+end)
+
+Section:CreateButton("Goto Position", function()
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    if copiedPosition and character and character:FindFirstChild("HumanoidRootPart") then
+        character.HumanoidRootPart.CFrame = CFrame.new(copiedPosition)
+        print("Teleportado para a posição:", copiedPosition)
+    else
+        warn("Posição não copiada ainda ou personagem não encontrado!")
+    end
+end)
+
+
+
+
+Section:CreateButton("Delet Laser Wall", function()
+
+local function deleteWalls(lasersFolder)
+    if lasersFolder then
+        for _, obj in pairs(lasersFolder:GetChildren()) do
+            if obj.Name == "Wall" then
+                obj:Destroy()
+            end
+        end
+        print("Todos os 'Wall' foram deletados em " .. lasersFolder:GetFullName())
+    else
+        warn("Pasta lasers não encontrada!")
+    end
+end
+
+local plotsChildren = workspace.Plots:GetChildren()
+
+local plotPosLasers = workspace.Plots.plot_pos.plot_model.lasers
+deleteWalls(plotPosLasers)
+
+local indices = {2, 3, 4, 5, 6, 7, 8}
+
+for _, i in ipairs(indices) do
+    local child = plotsChildren[i]
+    if child and child:FindFirstChild("plot_model") and child.plot_model:FindFirstChild("lasers") then
+        deleteWalls(child.plot_model.lasers)
+    else
+        warn("O filho de workspace.Plots na posição "..i.." não possui plot_model.lasers")
+    end
+end
+
+
+end)
