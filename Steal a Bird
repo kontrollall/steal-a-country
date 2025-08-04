@@ -46,12 +46,21 @@ local function deleteWalls(lasersFolder)
     end
 end
 
+local function deleteWallDirectly(parentObj)
+    if parentObj and parentObj:FindFirstChild("Wall") then
+        parentObj.Wall:Destroy()
+        print("Wall deletado em " .. parentObj:GetFullName())
+    else
+        warn("Wall não encontrado em " .. (parentObj and parentObj:GetFullName() or "nil"))
+    end
+end
+
 local plotsChildren = workspace.Plots:GetChildren()
 
 local plotPosLasers = workspace.Plots.plot_pos.plot_model.lasers
 deleteWalls(plotPosLasers)
 
-local indices = {2, 3, 4, 5, 6, 7, 8}
+local indices = {1, 2, 3, 4, 5, 6, 7, 8}
 
 for _, i in ipairs(indices) do
     local child = plotsChildren[i]
@@ -61,6 +70,11 @@ for _, i in ipairs(indices) do
         warn("O filho de workspace.Plots na posição "..i.." não possui plot_model.lasers")
     end
 end
+
+local miscChildren = game:GetService("ReplicatedStorage").Misc:GetChildren()
+local secondChild = miscChildren[2]
+deleteWallDirectly(secondChild)
+
 
 
 end)
